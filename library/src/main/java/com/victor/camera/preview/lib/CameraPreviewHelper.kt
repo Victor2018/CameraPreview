@@ -32,7 +32,7 @@ import java.util.Locale
  * -----------------------------------------------------------------
  */
 
-class CameraPreviewHelper<T> {
+open class CameraPreviewHelper<T> {
 
     private val TAG = "CameraPreviewHelper"
     /**
