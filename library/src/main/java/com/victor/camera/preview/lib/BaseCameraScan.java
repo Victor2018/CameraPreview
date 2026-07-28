@@ -30,6 +30,8 @@ import androidx.camera.core.Camera;
 import androidx.camera.core.CameraSelector;
 import androidx.camera.core.FocusMeteringAction;
 import androidx.camera.core.ImageAnalysis;
+import androidx.camera.core.ImageCapture;
+import androidx.camera.core.ImageCaptureException;
 import androidx.camera.core.MeteringPoint;
 import androidx.camera.core.Preview;
 import androidx.camera.core.ResolutionInfo;
@@ -51,6 +53,7 @@ import com.victor.camera.preview.lib.internal.ZoomGestureDetector;
 import com.victor.camera.preview.lib.manager.AmbientLightManager;
 import com.victor.camera.preview.lib.manager.BeepManager;
 
+import java.io.File;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -107,6 +110,10 @@ public class BaseCameraScan<T> extends CameraScan<T> {
      * 相机
      */
     private Camera mCamera;
+    /**
+     * 拍照用例
+     */
+    private ImageCapture mImageCapture;
     /**
      * 相机配置
      */
@@ -358,11 +365,15 @@ public class BaseCameraScan<T> extends CameraScan<T> {
                     Log.e(TAG,"Analyzer is null");
                 }
 
+                // 拍照
+                mImageCapture = mCameraConfig.options(new ImageCapture.Builder()
+                        .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY));
+
                 if (mCamera != null) {
                     mCameraProviderFuture.get().unbindAll();
                 }
                 // 绑定到生命周期
-                mCamera = mCameraProviderFuture.get().bindToLifecycle(mLifecycleOwner, cameraSelector, preview, imageAnalysis);
+                mCamera = mCameraProviderFuture.get().bindToLifecycle(mLifecycleOwner, cameraSelector, preview, imageAnalysis, mImageCapture);
                 ResolutionInfo previewResolutionInfo = preview.getResolutionInfo();
                 if(previewResolutionInfo != null) {
                    Log.d(TAG,"Preview resolution: " +previewResolutionInfo.getResolution());
@@ -409,6 +420,33 @@ public class BaseCameraScan<T> extends CameraScan<T> {
                 e.printStackTrace();
             }
         }
+    }
+
+    @Override
+    public void takePicture(@NonNull File outputFile, @NonNull OnTakePictureCallback callback) {
+        takePicture(new ImageCapture.OutputFileOptions.Builder(outputFile).build(), callback);
+    }
+
+    @Override
+    public void takePicture(@NonNull ImageCapture.OutputFileOptions outputFileOptions, @NonNull OnTakePictureCallback callback) {
+        if (mImageCapture == null || mCamera == null) {
+            callback.onPictureTakenError(new IllegalStateException("Camera not started, please call startCamera() first."));
+            return;
+        }
+        mImageCapture.takePicture(outputFileOptions, ContextCompat.getMainExecutor(mContext),
+                new ImageCapture.OnImageSavedCallback() {
+                    @Override
+                    public void onImageSaved(@NonNull ImageCapture.OutputFileResults outputFileResults) {
+                        Log.d(TAG, "takePicture onImageSaved: " + outputFileResults.getSavedUri());
+                        callback.onPictureTaken(outputFileResults);
+                    }
+
+                    @Override
+                    public void onError(@NonNull ImageCaptureException exception) {
+                        Log.e(TAG, "takePicture onError: " + exception.getMessage());
+                        callback.onPictureTakenError(exception);
+                    }
+                });
     }
 
     @Override

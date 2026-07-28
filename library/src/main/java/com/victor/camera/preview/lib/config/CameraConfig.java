@@ -3,6 +3,7 @@ package com.victor.camera.preview.lib.config;
 import androidx.annotation.NonNull;
 import androidx.camera.core.CameraSelector;
 import androidx.camera.core.ImageAnalysis;
+import androidx.camera.core.ImageCapture;
 import androidx.camera.core.Preview;
 
 /**
@@ -70,6 +71,20 @@ public class CameraConfig {
      */
     @NonNull
     public ImageAnalysis options(@NonNull ImageAnalysis.Builder builder) {
+        return builder.build();
+    }
+
+    /**
+     * <p>
+     * 如配置拍照模式：{@code builder.setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)}
+     * <p>
+     * 切记，外部请勿直接调用 {@link  #options(ImageCapture.Builder)}
+     *
+     * @param builder {@link ImageCapture.Builder}
+     * @return {@link ImageCapture}
+     */
+    @NonNull
+    public ImageCapture options(@NonNull ImageCapture.Builder builder) {
         return builder.build();
     }
 

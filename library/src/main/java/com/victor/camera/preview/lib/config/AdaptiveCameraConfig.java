@@ -8,6 +8,7 @@ import android.util.Size;
 import androidx.annotation.NonNull;
 import androidx.camera.core.CameraSelector;
 import androidx.camera.core.ImageAnalysis;
+import androidx.camera.core.ImageCapture;
 import androidx.camera.core.Preview;
 import androidx.camera.core.resolutionselector.AspectRatioStrategy;
 import androidx.camera.core.resolutionselector.ResolutionSelector;
@@ -143,6 +144,13 @@ public class AdaptiveCameraConfig extends CameraConfig {
         return super.options(builder);
     }
 
+    @NonNull
+    @Override
+    public ImageCapture options(@NonNull ImageCapture.Builder builder) {
+        builder.setResolutionSelector(createCaptureResolutionSelector());
+        return super.options(builder);
+    }
+
     /**
      * 创建预览 分辨率选择器；根据自适应策略，创建一个合适的 {@link ResolutionSelector}
      *
@@ -186,6 +194,18 @@ public class AdaptiveCameraConfig extends CameraConfig {
                 }
                 return list;
             })
+            .build();
+    }
+
+    /**
+     * 创建拍照 分辨率选择器；拍照优先选择较高的分辨率，保证成像质量
+     *
+     * @return {@link ResolutionSelector}
+     */
+    private ResolutionSelector createCaptureResolutionSelector() {
+        return new ResolutionSelector.Builder()
+            .setAspectRatioStrategy(mAspectRatioStrategy)
+            .setResolutionStrategy(ResolutionStrategy.HIGHEST_AVAILABLE_STRATEGY)
             .build();
     }
 }

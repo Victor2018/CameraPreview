@@ -23,6 +23,9 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.camera.core.CameraSelector;
+import androidx.camera.core.ImageCapture;
+
+import java.io.File;
 
 import com.victor.camera.preview.lib.analyze.Analyzer;
 import com.victor.camera.preview.lib.config.CameraConfig;
@@ -179,6 +182,22 @@ public abstract class CameraScan<T> implements ICamera, ICameraControl {
     public abstract CameraScan setOnScanResultCallback(OnScanResultCallback callback);
 
     /**
+     * 拍照；拍照结果保存至指定文件，通过 {@link OnTakePictureCallback} 回调结果
+     *
+     * @param outputFile 照片保存的目标文件
+     * @param callback   拍照结果回调
+     */
+    public abstract void takePicture(@NonNull File outputFile, @NonNull OnTakePictureCallback callback);
+
+    /**
+     * 拍照；自定义输出选项（如保存到相册 MediaStore），通过 {@link OnTakePictureCallback} 回调结果
+     *
+     * @param outputFileOptions 输出选项
+     * @param callback          拍照结果回调
+     */
+    public abstract void takePicture(@NonNull ImageCapture.OutputFileOptions outputFileOptions, @NonNull OnTakePictureCallback callback);
+
+    /**
      * 绑定手电筒，绑定后可根据光照传感器，动态显示或隐藏手电筒。
      *
      * @param v 手电筒视图；传空表示不绑定
@@ -220,6 +239,25 @@ public abstract class CameraScan<T> implements ICamera, ICameraControl {
         default void onScanResultFailure() {
 
         }
+    }
+
+    /**
+     * 拍照结果回调
+     */
+    public interface OnTakePictureCallback {
+        /**
+         * 拍照成功
+         *
+         * @param outputFileResults 输出文件结果；可通过 {@link ImageCapture.OutputFileResults#getSavedUri()} 获取保存的Uri
+         */
+        void onPictureTaken(@NonNull ImageCapture.OutputFileResults outputFileResults);
+
+        /**
+         * 拍照失败
+         *
+         * @param exception 异常信息
+         */
+        void onPictureTakenError(@NonNull Exception exception);
     }
 
     /**

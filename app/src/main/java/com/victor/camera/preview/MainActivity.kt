@@ -28,7 +28,7 @@ class MainActivity : AppCompatActivity() {
         setupActionBarWithNavController(navController, appBarConfiguration)
 
         binding.fab.setOnClickListener { view ->
-            QrCodeScanActivity.intentStart(this)
+            CameraPreviewActivity.intentStart(this)
         }
     }
 

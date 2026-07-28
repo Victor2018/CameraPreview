@@ -7,13 +7,19 @@ import android.util.Log
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.camera.core.CameraSelector
+import androidx.camera.core.ImageCapture
 import androidx.camera.view.PreviewView
 import androidx.fragment.app.Fragment
 import com.victor.camera.preview.lib.CameraScan.OnScanResultCallback
+import com.victor.camera.preview.lib.CameraScan.OnTakePictureCallback
 import com.victor.camera.preview.lib.analyze.Analyzer
 import com.victor.camera.preview.lib.config.CameraConfig
 import com.victor.camera.preview.lib.config.CameraConfigFactory
 import com.victor.camera.preview.lib.util.PermissionUtils
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /*
  * -----------------------------------------------------------------
@@ -76,6 +82,37 @@ class CameraPreviewHelper<T> {
      */
     fun releaseCamera() {
         mCameraScan?.release()
+    }
+
+    /**
+     * 拍照；照片保存至指定文件
+     *
+     * @param outputFile 照片保存的目标文件
+     * @param callback 拍照结果回调
+     */
+    fun takePicture(outputFile: File, callback: OnTakePictureCallback) {
+        mCameraScan?.takePicture(outputFile, callback)
+    }
+
+    /**
+     * 拍照；自定义输出选项（如保存到相册MediaStore）
+     *
+     * @param outputFileOptions 输出选项
+     * @param callback 拍照结果回调
+     */
+    fun takePicture(outputFileOptions: ImageCapture.OutputFileOptions, callback: OnTakePictureCallback) {
+        mCameraScan?.takePicture(outputFileOptions, callback)
+    }
+
+    /**
+     * 拍照；照片默认保存到应用外部私有目录（无需存储权限）
+     *
+     * @param callback 拍照结果回调
+     */
+    fun takePicture(callback: OnTakePictureCallback) {
+        val dir = mActivity?.getExternalFilesDir("Pictures") ?: mActivity?.filesDir
+        val fileName = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
+        takePicture(File(dir, "IMG_$fileName.jpg"), callback)
     }
 
     fun setCameraConfig(cameraConfig: CameraConfig) {
