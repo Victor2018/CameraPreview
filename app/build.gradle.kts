@@ -54,4 +54,5 @@ dependencies {
     implementation(project(":library"))
 
     implementation(libs.camera.view)
+    implementation(libs.victor.match)
 }

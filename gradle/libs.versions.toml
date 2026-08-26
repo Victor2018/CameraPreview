@@ -14,6 +14,7 @@ navigationUiKtx = "2.6.0"
 camerax = "1.4.1"
 activity = "1.8.0"
 viewfinderview = "v1.2.0"
+match = 'v1.5'
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -32,6 +33,7 @@ camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycle", versi
 camera-view = { group = "androidx.camera", name = "camera-view", version.ref = "camerax" }
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
 victor-viewfinderview = { group = "com.github.Victor2018", name = "ViewFinderView", version.ref = "viewfinderview" }
+victor-match = { group = "com.github.Victor2018", name = "ScreenMatchLib", version.ref = "match" }
 
 [bundles]
 camerax = ["camera-core","camera-camera2", "camera-lifecycle", "camera-view"]
