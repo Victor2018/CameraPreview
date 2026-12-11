@@ -17,6 +17,7 @@ import android.view.LayoutInflater
 import android.widget.Toast
 import com.victor.camera.preview.databinding.ActIdFrontCameraBinding
 import com.victor.camera.preview.lib.AbsCameraPreviewActivity
+import java.io.File
 
 class IDFrontCameraActivity : AbsCameraPreviewActivity() {
 
@@ -36,8 +37,13 @@ class IDFrontCameraActivity : AbsCameraPreviewActivity() {
     }
 
     override fun handleTakePhotoResult(code: Int, result: String?): Boolean {
-        Toast.makeText(this, result, Toast.LENGTH_SHORT).show()
-        return true
+        val message = if (code == 0 && result != null) {
+            getString(R.string.take_photo_success, File(result).name)
+        } else {
+            getString(R.string.take_photo_failed, result ?: "")
+        }
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+        return code == 0
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

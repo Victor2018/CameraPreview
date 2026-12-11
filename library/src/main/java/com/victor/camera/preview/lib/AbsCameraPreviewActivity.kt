@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.os.Environment
 import android.util.Log
 import android.widget.FrameLayout
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.core.ImageCapture
 import androidx.camera.view.PreviewView
@@ -38,11 +37,18 @@ abstract class AbsCameraPreviewActivity : AppCompatActivity() {
 
     protected var mCameraPreviewHelper: CameraPreviewHelper<String>? = null
 
+    /**
+     * 拍照中，防止连点重复拍照
+     */
+    private var isTakingPicture = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_camera_preview)
+        // 状态栏/导航栏透明，预览画面铺满至状态栏（画面为深色背景，图标用白色）
         StatusBarUtil.translucentStatusBar(this, true, false, true)
+        // 画面允许绘制到屏幕挖孔区域，避免横屏时出现黑边
+        StatusBarUtil.extendIntoDisplayCutout(this)
+        setContentView(R.layout.activity_camera_preview)
         previewView = findViewById(R.id.previewView)
         contentContainer = findViewById(R.id.mFlSubContainer)
 
@@ -52,22 +58,29 @@ abstract class AbsCameraPreviewActivity : AppCompatActivity() {
 //        mCameraPreviewHelper?.setAnalyzer(CameraAnalyzer())
         mCameraPreviewHelper?.startCamera()
     }
-
     /**
      * 拍照；照片默认保存到应用外部私有目录
      */
     fun takePicture(photoFileName: String? = null) {
+        // 连续点击只响应一次
+        if (isTakingPicture) {
+            return
+        }
+        val helper = mCameraPreviewHelper ?: return
+        isTakingPicture = true
         val outFile = File(getExternalFilesDir(Environment.DIRECTORY_PICTURES),
             photoFileName ?: "IMG_${System.currentTimeMillis()}.jpg"
         )
-        mCameraPreviewHelper?.takePicture(outFile,object : CameraScan.OnTakePictureCallback {
+        helper.takePicture(outFile,object : CameraScan.OnTakePictureCallback {
             override fun onPictureTaken(outputFileResults: ImageCapture.OutputFileResults) {
                 Log.d(TAG, "onPictureTaken-savedUri = ${outputFileResults.savedUri}")
+                isTakingPicture = false
                 handleTakePhotoResult(0,outFile.absolutePath)
             }
 
             override fun onPictureTakenError(exception: Exception) {
                 Log.e(TAG, "onPictureTakenError", exception)
+                isTakingPicture = false
                 handleTakePhotoResult(-1,exception.message)
             }
         })

@@ -14,6 +14,8 @@
     <string name="title_id_front">人像面</string>
     <string name="title_id_back">国徽面</string>
     <string name="take_photo_tip">请勿缺失、模糊、强光</string>
+    <string name="take_photo_success">照片已保存：%1$s</string>
+    <string name="take_photo_failed">拍照失败：%1$s</string>
 
     <string name="lorem_ipsum">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris

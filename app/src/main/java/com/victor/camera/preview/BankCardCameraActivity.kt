@@ -4,10 +4,10 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.widget.TextView
 import android.widget.Toast
 import com.victor.camera.preview.databinding.ActBankCardCameraBinding
 import com.victor.camera.preview.lib.AbsCameraPreviewActivity
+import java.io.File
 
 class BankCardCameraActivity : AbsCameraPreviewActivity() {
     private lateinit var mBinding: ActBankCardCameraBinding
@@ -26,17 +26,21 @@ class BankCardCameraActivity : AbsCameraPreviewActivity() {
     }
 
     override fun handleTakePhotoResult(code: Int, result: String?): Boolean {
-        Toast.makeText(this, result, Toast.LENGTH_SHORT).show()
-        return true
+        val message = if (code == 0 && result != null) {
+            getString(R.string.take_photo_success, File(result).name)
+        } else {
+            getString(R.string.take_photo_failed, result ?: "")
+        }
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+        return code == 0
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        findViewById<TextView>(R.id.mTvBack).setOnClickListener {
+        mBinding.mTvBack.setOnClickListener {
             finish()
         }
-        findViewById<TextView>(R.id.mTvTakePhoto).setOnClickListener {
+        mBinding.mTvTakePhoto.setOnClickListener {
             takePicture()
         }
     }

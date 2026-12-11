@@ -25,10 +25,10 @@ class MainActivity : AppCompatActivity() {
             BankCardCameraActivity.intentStart(this)
         }
         binding.mBtnLicenseCamera.setOnClickListener {
-            BusinessLicenseCameraActivity.intentStart(this)
+            BizLicenseCameraActivity.intentStart(this)
         }
         binding.mBtnPermitCamera.setOnClickListener {
-            BusinessPermitCameraActivity.intentStart(this)
+            BizPermitCameraActivity.intentStart(this)
         }
         binding.mBtnIdFrontCamera.setOnClickListener {
             IDFrontCameraActivity.intentStart(this)
