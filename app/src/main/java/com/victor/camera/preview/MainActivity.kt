@@ -19,7 +19,22 @@ class MainActivity : AppCompatActivity() {
         setSupportActionBar(binding.toolbar)
 
         binding.mBtnCameraPreview.setOnClickListener {
+            SimpleCameraPreviewActivity.intentStart(this)
+        }
+        binding.mBtnBankCardCamera.setOnClickListener {
             BankCardCameraActivity.intentStart(this)
+        }
+        binding.mBtnLicenseCamera.setOnClickListener {
+            BusinessLicenseCameraActivity.intentStart(this)
+        }
+        binding.mBtnPermitCamera.setOnClickListener {
+            BusinessPermitCameraActivity.intentStart(this)
+        }
+        binding.mBtnIdFrontCamera.setOnClickListener {
+            IDFrontCameraActivity.intentStart(this)
+        }
+        binding.mBtnIdBackCamera.setOnClickListener {
+            IDBackCameraActivity.intentStart(this)
         }
     }
 

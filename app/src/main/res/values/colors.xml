@@ -10,8 +10,13 @@
     <color name="colorPrimaryDark">@color/color_1976D2</color>
     <color name="colorAccent">@color/color_027CFB</color>
 
+    <color name="color_339DFF">#339DFF</color>
+
     <color name="transparent">#00000000</color>
     <color name="color_CC000000">#CC000000</color>
     <color name="color_33FFFFFF">#33FFFFFF</color>
+    <color name="color_00565656">#00565656</color>
+    <color name="color_005B5B5B">#005B5B5B</color>
+    <color name="color_B3000000">#B3000000</color>
 
 </resources>

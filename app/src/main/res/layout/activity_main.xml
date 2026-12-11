@@ -30,8 +30,41 @@
             android:id="@+id/mBtnCameraPreview"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="拍照"/>
+            android:text="相机预览"/>
 
+        <Button
+            android:id="@+id/mBtnBankCardCamera"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="银行卡拍照"/>
+
+        <Button
+            android:id="@+id/mBtnLicenseCamera"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_12"
+            android:text="营业执照拍照"/>
+
+        <Button
+            android:id="@+id/mBtnPermitCamera"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_12"
+            android:text="经营许可证拍照"/>
+
+        <Button
+            android:id="@+id/mBtnIdFrontCamera"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_12"
+            android:text="身份证正面拍照"/>
+
+        <Button
+            android:id="@+id/mBtnIdBackCamera"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_12"
+            android:text="身份证反面拍照"/>
     </LinearLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

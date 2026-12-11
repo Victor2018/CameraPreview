@@ -1,4 +1,4 @@
-package com.victor.camera.preview
+package com.victor.camera.preview.lib.util
 
 import android.R
 import android.annotation.SuppressLint

@@ -7,6 +7,13 @@
     <string name="next">Next</string>
     <string name="previous">Previous</string>
     <string name="take_picture">拍照</string>
+    <string name="title_back">返回</string>
+    <string name="title_biz_prefix">请拍摄</string>
+    <string name="title_biz_lic">营业执照</string>
+    <string name="title_biz_permit">经营许可证</string>
+    <string name="title_id_front">人像面</string>
+    <string name="title_id_back">国徽面</string>
+    <string name="take_photo_tip">请勿缺失、模糊、强光</string>
 
     <string name="lorem_ipsum">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris

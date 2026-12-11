@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:ignore="ResourceName">
+
+    <View
+        android:id="@+id/mViewScrimLeft"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        app:layout_constraintDimensionRatio="24:75"
+        app:layout_constraintStart_toStartOf="parent"
+        android:background="@drawable/gradient_00565656_b3000000" />
+
+    <View
+        android:id="@+id/mViewScrimRight"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        app:layout_constraintDimensionRatio="52:75"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:background="@drawable/gradient_005b5b5b_b3000000" />
+
+    <ImageView
+        android:id="@+id/mIvCornerLt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="@dimen/dp_105"
+        android:layout_marginStart="@dimen/dp_136"
+        android:scaleType="fitXY"
+        android:src="@mipmap/ic_license_scan_corner_lt"
+        tools:ignore="ContentDescription" />
+
+    <ImageView
+        android:id="@+id/mIvCornerRt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@+id/mIvCornerLt"
+        app:layout_constraintEnd_toStartOf="@+id/tv_biz_title_prefix"
+        android:layout_marginEnd="@dimen/dp_32"
+        android:scaleType="fitXY"
+        android:src="@mipmap/ic_license_scan_corner_rt"
+        tools:ignore="ContentDescription" />
+
+    <ImageView
+        android:id="@+id/mIvCornerLb"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/mIvCornerLt"
+        android:layout_marginBottom="@dimen/dp_65"
+        android:scaleType="fitXY"
+        android:src="@mipmap/ic_license_scan_corner_lb"
+        tools:ignore="ContentDescription" />
+
+    <ImageView
+        android:id="@+id/mIvCornerRb"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="@+id/mIvCornerLb"
+        app:layout_constraintEnd_toEndOf="@+id/mIvCornerRt"
+        android:scaleType="fitXY"
+        android:src="@mipmap/ic_license_scan_corner_rb"
+        tools:ignore="ContentDescription" />
+
+    <ImageView
+        android:id="@+id/mIvFrame"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@+id/mIvCornerLt"
+        app:layout_constraintBottom_toBottomOf="@+id/mIvCornerLb"
+        app:layout_constraintStart_toStartOf="@+id/mIvCornerLt"
+        app:layout_constraintEnd_toEndOf="@+id/mIvCornerRb"
+        android:layout_marginHorizontal="@dimen/dp_50"
+        android:src="@mipmap/img_id_back_frame"/>
+
+    <TextView
+        android:id="@+id/tv_biz_title_prefix"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toTopOf="@+id/mTvTip"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/mTvTip"
+        app:layout_constraintEnd_toStartOf="@+id/tv_biz_title"
+        app:layout_constraintVertical_chainStyle="packed"
+        android:textColor="@color/white"
+        android:textSize="@dimen/dp_48"
+        android:textStyle="bold"
+        android:text="@string/title_biz_prefix" />
+
+    <TextView
+        android:id="@+id/tv_biz_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@+id/tv_biz_title_prefix"
+        app:layout_constraintStart_toEndOf="@+id/tv_biz_title_prefix"
+        app:layout_constraintEnd_toEndOf="@+id/mTvTip"
+        android:textColor="@color/color_339DFF"
+        android:textSize="@dimen/dp_48"
+        android:textStyle="bold"
+        android:text="@string/title_id_front" />
+
+    <TextView
+        android:id="@+id/mTvTip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_biz_title_prefix"
+        app:layout_constraintBottom_toTopOf="@+id/mIvTakePhoto"
+        android:layout_marginTop="@dimen/dp_6"
+        android:layout_marginEnd="@dimen/dp_88"
+        android:text="@string/take_photo_tip"
+        android:textColor="@color/white"
+        android:textSize="@dimen/dp_28" />
+
+    <ImageView
+        android:id="@+id/mIvTakePhoto"
+        android:layout_width="@dimen/dp_140"
+        android:layout_height="@dimen/dp_140"
+        app:layout_constraintStart_toStartOf="@id/mTvTip"
+        app:layout_constraintEnd_toEndOf="@id/mTvTip"
+        app:layout_constraintTop_toBottomOf="@id/mTvTip"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginTop="@dimen/dp_80"
+        android:background="@drawable/shape_0084ff_radius_70"
+        android:contentDescription="@string/take_picture"
+        android:scaleType="center"
+        android:src="@mipmap/ic_license_scan_camera" />
+
+    <TextView
+        android:id="@+id/mTvBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginStart="@dimen/dp_24"
+        android:layout_marginTop="@dimen/dp_24"
+        android:drawableStart="@mipmap/ic_back_white"
+        android:drawablePadding="@dimen/dp_16"
+        android:gravity="center_vertical"
+        android:text="@string/title_back"
+        android:textColor="@color/white"
+        android:textSize="@dimen/dp_32" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
