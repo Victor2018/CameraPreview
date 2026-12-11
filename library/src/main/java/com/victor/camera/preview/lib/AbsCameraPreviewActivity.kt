@@ -48,7 +48,7 @@ abstract class AbsCameraPreviewActivity : AppCompatActivity() {
         StatusBarUtil.translucentStatusBar(this, true, false, true)
         // 画面允许绘制到屏幕挖孔区域，避免横屏时出现黑边
         StatusBarUtil.extendIntoDisplayCutout(this)
-        setContentView(R.layout.activity_camera_preview)
+        setContentView(R.layout.base_camera_preview)
         previewView = findViewById(R.id.previewView)
         contentContainer = findViewById(R.id.mFlSubContainer)
 
