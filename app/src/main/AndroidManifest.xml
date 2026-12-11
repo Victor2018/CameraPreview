@@ -24,31 +24,37 @@
         <activity
             android:name=".SimpleCameraPreviewActivity"
             android:exported="false"
+            android:launchMode="singleTask"
             android:screenOrientation="portrait"/>
         <activity
             android:name=".BankCardCameraActivity"
             android:exported="false"
             android:theme="@style/AppTheme.FullScreen"
+            android:launchMode="singleTask"
             android:screenOrientation="landscape"/>
         <activity
             android:name=".BizLicenseCameraActivity"
             android:exported="false"
             android:theme="@style/AppTheme.FullScreen"
+            android:launchMode="singleTask"
             android:screenOrientation="landscape"/>
         <activity
             android:name=".BizPermitCameraActivity"
             android:exported="false"
             android:theme="@style/AppTheme.FullScreen"
+            android:launchMode="singleTask"
             android:screenOrientation="landscape"/>
         <activity
             android:name=".IDFrontCameraActivity"
             android:exported="false"
             android:theme="@style/AppTheme.FullScreen"
+            android:launchMode="singleTask"
             android:screenOrientation="landscape"/>
         <activity
             android:name=".IDBackCameraActivity"
             android:exported="false"
             android:theme="@style/AppTheme.FullScreen"
+            android:launchMode="singleTask"
             android:screenOrientation="landscape"/>
     </application>
 

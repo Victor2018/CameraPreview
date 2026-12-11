@@ -7,10 +7,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- compatible（TextureView）：转屏/入场动画时预览与窗口同步缩放，避免画面弹跳 -->
     <androidx.camera.view.PreviewView
         android:id="@+id/previewView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        app:implementationMode="compatible" />
 
     <FrameLayout
         android:id="@+id/mFlSubContainer"
